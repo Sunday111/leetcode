@@ -1,11 +1,11 @@
 #pragma once
 
 #include <cstddef>
-#include <span>
 
 #include "bitsets/bitset_word.hpp"
+#include "dynamic_extent.hpp"
 
-template <BitsetWord Word, std::size_t extent = std::dynamic_extent>
+template <BitsetWord Word, std::size_t extent = kDynamicExtent>
 struct BitsetView
 {
     Word* words;
@@ -13,7 +13,7 @@ struct BitsetView
 };
 
 template <BitsetWord Word>
-struct BitsetView<Word, std::dynamic_extent>
+struct BitsetView<Word, kDynamicExtent>
 {
     Word* words;
     std::size_t capacity;
