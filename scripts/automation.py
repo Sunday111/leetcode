@@ -149,7 +149,27 @@ def update_projects_list():
                 f.write(f'add_subdirectory({path.name})\n')
 
 
-def embed_includes(target_file_path: Path, *, preprocess: bool = False) -> str:
+# Public C++ headers, including the C compatibility headers and libstdc++'s umbrella.
+STD_HEADERS = frozenset("""
+    algorithm any array atomic barrier bit bitset charconv chrono codecvt compare complex
+    concepts condition_variable contracts coroutine debugging deque exception execution expected filesystem
+    flat_map flat_set format forward_list fstream functional future generator hazard_pointer
+    hive initializer_list inplace_vector iomanip ios iosfwd iostream istream iterator latch
+    limits linalg list locale map mdspan memory memory_resource meta mutex new numbers numeric
+    optional ostream print queue random ranges ratio rcu regex scoped_allocator
+    semaphore set shared_mutex simd source_location span spanstream sstream stack stacktrace
+    stdexcept stdfloat stop_token streambuf string string_view strstream syncstream system_error
+    text_encoding thread tuple type_traits typeindex typeinfo unordered_map unordered_set
+    utility valarray variant vector version stdatomic.h stdnoreturn.h threads.h bits/stdc++.h
+""".split()) | frozenset(
+    header for name in """
+        assert complex ctype errno fenv float inttypes iso646 limits locale math setjmp signal
+        stdalign stdarg stdbool stddef stdint stdio stdlib string tgmath time uchar wchar wctype
+    """.split() for header in ('c' + name, name + '.h')
+)
+
+
+def embed_includes(target_file_path: Path, *, preprocess: bool = False, no_std: bool = False) -> str:
     templates_dir = ROOT_DIR / "templates"
     if not (target_file_path.exists() and target_file_path.is_file()):
         raise FileNotFoundError()
@@ -167,29 +187,19 @@ def embed_includes(target_file_path: Path, *, preprocess: bool = False) -> str:
     added_one = 1
     while added_one:
         added_one = False
-        include = "#include "
         for line, source_dir in src:
             if "#pragma once" in line:
                 continue
 
-            idx = line.find(include)
-
-            if idx == -1 or added_one:
+            match = re.match(r'^\s*#\s*include\s*(?:"([^"]+)"|<([^>]+)>)', line)
+            if added_one or not match:
                 result.append((line, source_dir))
                 continue
 
-            part = line[idx + len(include) :].strip()
-
-            idx = part.find('//')
-            if idx != -1:
-                part = part[:idx].strip()
-
-            assert len(part) > 2
-            assert part[0] in '"<'
-            assert part[-1] in '">'
-            include_val = part[1:-1]
+            quoted, angled = match.groups()
+            include_val = quoted or angled
             include_path = (templates_dir / include_val).resolve()
-            if part[0] == '"':
+            if quoted:
                 relative_path = (source_dir / include_val).resolve()
                 if relative_path.is_file():
                     include_path = relative_path
@@ -207,7 +217,7 @@ def embed_includes(target_file_path: Path, *, preprocess: bool = False) -> str:
                 included.add(include_path)
                 added_one = True
             else:
-                not_included[include_val] = part[0]
+                not_included[include_val] = '"' if quoted else '<'
 
         src = result
         result = list()
@@ -217,7 +227,7 @@ def embed_includes(target_file_path: Path, *, preprocess: bool = False) -> str:
         '"': '"',
     }
     lines = [f"#include {c}{val}{mirror[c]}"
-             for val, c in sorted(not_included.items())]
+             for val, c in sorted(not_included.items()) if not (no_std and val in STD_HEADERS)]
     lines.append("")
     body = "\n".join(line for line, _ in src) + ("\n" if src else "")
     if preprocess:
@@ -266,6 +276,10 @@ def main():
         help="experimental: expand local macros with Clang before restoring external includes",
     )
 
+    embed_includes_parser.add_argument(
+        "--no-std", action="store_true", help="omit standard library include directives from the output",
+    )
+
     args = parser.parse_args()
     command:str = args.command
     match command:
@@ -282,7 +296,7 @@ def main():
         case 'update_projects_list':
             update_projects_list()
         case 'embed_includes':
-            sys.stdout.write(embed_includes(args.path.resolve(), preprocess=args.preprocess))
+            sys.stdout.write(embed_includes(args.path.resolve(), preprocess=args.preprocess, no_std=args.no_std))
 
 
 if __name__ == '__main__':

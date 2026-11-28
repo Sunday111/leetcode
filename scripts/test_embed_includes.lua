@@ -3,7 +3,7 @@ local directory = vim.fn.tempname()
 vim.fn.mkdir(directory, "p")
 local source = directory .. "/solution.hpp"
 vim.fn.writefile({ "BasedOnStyle: LLVM", "IndentWidth: 7", "AllowShortFunctionsOnASingleLine: None" }, directory .. "/.clang-format")
-vim.fn.writefile({ "#pragma once", "struct Item {};" }, directory .. "/item.hpp")
+vim.fn.writefile({ "#pragma once", "#include <vector>", "#include <vendor/api.hpp>", "struct Item {};" }, directory .. "/item.hpp")
 vim.fn.writefile({ '#include "item.hpp"', "#define VALUE 42", "", "int answer(){", "return VALUE;", "}" }, source)
 
 local copied = {}
@@ -51,6 +51,16 @@ assert(vim.wait(15000, function() return #copied > 0 or #messages > 0 end, 10), 
 formatted = table.concat(copied, "\n")
 assert(formatted:find("       return 42;", 1, true), vim.inspect(messages))
 assert(not formatted:find("#define", 1, true))
+
+assert(formatted:find("#include <vector>", 1, true))
+copied = {}
+messages = {}
+vim.cmd.EmbedIncludesPreprocessNoStd()
+assert(vim.wait(15000, function() return #copied > 0 or #messages > 0 end, 10))
+formatted = table.concat(copied, "\n")
+assert(not formatted:find("#include <vector>", 1, true))
+assert(formatted:find("#include <vendor/api.hpp>", 1, true))
+assert(formatted:find("       return 42;", 1, true), vim.inspect(messages))
 
 for _, fail_at in ipairs({ 1, 2 }) do
     local calls = 0

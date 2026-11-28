@@ -38,6 +38,18 @@ class EmbedIncludesTests(unittest.TestCase):
             self.assertIn("vector: embed", stderr.getvalue())
             self.assertEqual(list(Path(directory).iterdir()), [source])
 
+    def test_no_std_preserves_external_and_embeds_local_headers(self):
+        files = {
+            "solution.hpp": '# include <vector>\n#include "local.hpp"\n#include <third/party.hpp>\n',
+            "local.hpp": '#include<cstddef>\n#include <stdio.h>\n#include "external.hpp"\nint value;\n',
+        }
+        for preprocess in (False, True):
+            with self.subTest(preprocess=preprocess):
+                result = self.embed(files, preprocess=preprocess, no_std=True)
+                self.assertEqual(result.splitlines(), [
+                    '#include "external.hpp"', '#include <third/party.hpp>', '', 'int value;',
+                ])
+
     def test_preprocessing_is_opt_in(self):
         source = "#define VALUE 42\nint answer = VALUE;\n"
         result = self.embed({"solution.hpp": source})

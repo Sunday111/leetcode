@@ -35,7 +35,7 @@ local function automation_cmd(...)
     return cmd
 end
 
-local function embed_includes(opts, preprocess)
+local function embed_includes(opts, ...)
     local verbose = false
 
     for _, arg in ipairs(opts.fargs) do
@@ -60,7 +60,7 @@ local function embed_includes(opts, preprocess)
     end
 
     local command = automation_cmd('embed_includes', file_path)
-    if preprocess then table.insert(command, '--preprocess') end
+    vim.list_extend(command, { ... })
     vim.system(command, { text = true },
         vim.schedule_wrap(function(embedded)
             if embedded.code ~= 0 then
@@ -97,10 +97,13 @@ local embed_options = {
     end,
 }
 vim.api.nvim_create_user_command("EmbedIncludes", function(opts)
-    embed_includes(opts, false)
+    embed_includes(opts)
 end, embed_options)
 vim.api.nvim_create_user_command("EmbedIncludesPreprocess", function(opts)
-    embed_includes(opts, true)
+    embed_includes(opts, '--preprocess')
+end, embed_options)
+vim.api.nvim_create_user_command("EmbedIncludesPreprocessNoStd", function(opts)
+    embed_includes(opts, '--preprocess', '--no-std')
 end, embed_options)
 
 
