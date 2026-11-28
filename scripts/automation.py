@@ -111,8 +111,19 @@ def create_leetcode_project(all_problems:dict, problem_number: int, override: bo
         pass
 
 
+    starter = leetcode_fetch.get_cpp_template(problem_details)
+    # Leave leading includes and starter comments outside the solution's target scope.
+    preamble = re.match(r"(?:\s+|//[^\n]*|/\*.*?\*/|#\s*include\b[^\n]*)*", starter, re.S)[0]
+    definition, renamed = re.subn(
+        r"\bclass\s+Solution\b", "class LC_SOLUTION_NAME()", starter[len(preamble):], count=1,
+    )
+    if renamed:
+        preamble = '#include "solution_name.hpp"\n' + preamble
+
     variables = {
         "____problem_name____": problem_number_str,
+        "____solution_preamble____": f"// https://leetcode.com/problems/{slug}/\n\n{preamble}".rstrip(),
+        "____solution_definition____": definition.rstrip(),
         "____method_name____": leetcode_fetch.get_method_name(problem_details),
         "____test_data____": test_data,
     }
@@ -120,14 +131,6 @@ def create_leetcode_project(all_problems:dict, problem_number: int, override: bo
         if src_path.is_file():
             dst_dir = (project_root / src_path.relative_to(template_dir)).parent.resolve()
             patch_file(src_path, dst_dir, variables)
-
-    template = leetcode_fetch.get_cpp_template(problem_details)
-    template, renamed = re.subn(r"\bclass\s+Solution\b", "class LC_SOLUTION_NAME()", template, count=1)
-    if renamed:
-        template = '#include "solution_name.hpp"\n\n' + template
-    url = f"https://leetcode.com/problems/{slug}/"
-    full_content = f"// {url}\n\n{template}"
-    header_path.write_text(full_content)
 
     meta = {"path_to_solution_header": (header_path.relative_to(project_root)).as_posix(),}
     write_file(project_root / f"{problem_number_str}.json", json.dumps(meta, indent=2))

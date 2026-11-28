@@ -1,6 +1,6 @@
-#include "solution_name.hpp"
+____solution_preamble____
+#include "solution_target.hpp"
 
-class LC_SOLUTION_NAME()
-{
-public:
-};
+LC_SKYLAKE_BEGIN
+____solution_definition____
+LC_SKYLAKE_END

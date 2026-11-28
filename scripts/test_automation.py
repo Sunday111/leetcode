@@ -124,7 +124,7 @@ class CreateSolutionTests(unittest.TestCase):
                                     get_sample_inputs=lambda *_: ["1", "2"],
                                     get_sample_outputs=lambda *_: ["2", "3"],
                                     get_method_name=lambda *_: "next",
-                                    get_cpp_template=lambda *_: "class SolutionHelper {}; class Solution { public: int next(int x) { return x + 1; } };"):
+                                    get_cpp_template=lambda *_: "#include <vector>\n/* class Solution is supplied below. */\nclass SolutionHelper {}; class Solution { public: int next(int x) { return x + 1; } };"):
                     project = automation.create_leetcode_project(
                         {}, 42, False, automation.SCRIPTS_DIR / "leetcode_solution_template")
             self.assertEqual([p.name for p in project.glob("*tests.cpp")], ["0042_tests.cpp"])
@@ -142,6 +142,9 @@ class CreateSolutionTests(unittest.TestCase):
             header = (project / "0042.hpp").read_text()
             self.assertIn('#include "solution_name.hpp"', header)
             self.assertIn("class LC_SOLUTION_NAME()", header)
+            self.assertLess(header.index("#include <vector>"), header.index("LC_SKYLAKE_BEGIN"))
+            self.assertIn("LC_SKYLAKE_BEGIN\nclass SolutionHelper", header)
+            self.assertTrue(header.rstrip().endswith("LC_SKYLAKE_END"))
             self.assertIn("class SolutionHelper", header)
             self.assertIn("int next(int x) { return x + 1; }", header)
             self.assertNotIn("class Solution {", header)
@@ -162,7 +165,7 @@ class CreateSolutionTests(unittest.TestCase):
                     project = automation.create_leetcode_project(
                         {}, 1603, False, automation.SCRIPTS_DIR / "leetcode_solution_template")
             header = (project / "1603.hpp").read_text()
-            self.assertIn(starter, header)
+            self.assertIn("LC_SKYLAKE_BEGIN\n" + starter + "\nLC_SKYLAKE_END", header)
             self.assertNotIn("LC_SOLUTION_NAME", header)
 
     def test_generic_project_still_has_one_test_file(self):
@@ -178,7 +181,8 @@ class CreateSolutionTests(unittest.TestCase):
             self.assertIn("texample::name", tests)
             header = (project / "example.hpp").read_text()
             self.assertIn('#include "solution_name.hpp"', header)
-            self.assertIn("class LC_SOLUTION_NAME()", header)
+            self.assertIn("LC_SKYLAKE_BEGIN\nclass LC_SOLUTION_NAME()", header)
+            self.assertTrue(header.rstrip().endswith("LC_SKYLAKE_END"))
 
 
 if __name__ == "__main__":
