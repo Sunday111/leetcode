@@ -23,6 +23,7 @@ class LC_SOLUTION_NAME()
 
     inline static u64 storage[kMaxN * 2 * max_words];
     inline static Node nodes[kMaxN];
+    inline static bool accepted[kMaxRequests];
 
     static u32 find(u32 x) noexcept
     {
@@ -77,7 +78,6 @@ class LC_SOLUTION_NAME()
             bsv_set<true>(foes(j), i);
         }
 
-        bool accepted[kMaxRequests];
         bool* output = accepted;
         for (const auto& request : requests)
         {
