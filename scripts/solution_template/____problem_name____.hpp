@@ -1,10 +1,8 @@
 #include "solution_name.hpp"
-#include "solution_target.hpp"
 
-LC_SKYLAKE_BEGIN
 class LC_SOLUTION_NAME()
 {
 public:
+    [[gnu::target("arch=skylake"), gnu::flatten, gnu::no_sanitize_address]]
     static int solve();
 };
-LC_SKYLAKE_END

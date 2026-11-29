@@ -67,6 +67,39 @@ def create_project(name:str, override:bool, template_dir: Path):
     return project_root
 
 
+def format_solution_starter(starter: str, method_name: str) -> str:
+    # Mask comments and literals while keeping source offsets valid.
+    code = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
+                  lambda m: " " * len(m[0]), starter, flags=re.S)
+    solution = re.search(r"\b(?:class|struct)\s+(Solution)\s*(?:final\s*)?(?::[^;{}]*)?\{", code)
+    if not solution:
+        return starter
+
+    attributes = '[[gnu::target("arch=skylake"), gnu::flatten, gnu::no_sanitize_address]]'
+    members = re.compile(r"[{};]|\b(?:public|private|protected)\s*:|\b"
+                         + re.escape(method_name) + r"(?=\s*\()")
+    depth = 1
+    member_start = solution.end()
+    for token in members.finditer(code, member_start):
+        if token[0] == "{":
+            depth += 1
+        elif token[0] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        elif depth == 1 and token[0] == method_name:
+            start = member_start + re.search(r"\S", code[member_start:]).start()
+            indent = starter[starter.rfind("\n", 0, start) + 1:start]
+            separator = "\n" + indent if not indent.strip() else " "
+            starter = starter[:start] + attributes + separator + starter[start:]
+            break
+        if depth == 1:
+            member_start = token.end()
+
+    return ('#include "solution_name.hpp"\n\n' + starter[:solution.start(1)]
+            + "LC_SOLUTION_NAME()" + starter[solution.end(1):])
+
+
 def create_leetcode_project(all_problems:dict, problem_number: int, override: bool, template_dir: Path):
     """
     project_dir_name: name of folder to create (normalized)
@@ -112,19 +145,12 @@ def create_leetcode_project(all_problems:dict, problem_number: int, override: bo
 
 
     starter = leetcode_fetch.get_cpp_template(problem_details)
-    # Leave leading includes and starter comments outside the solution's target scope.
-    preamble = re.match(r"(?:\s+|//[^\n]*|/\*.*?\*/|#\s*include\b[^\n]*)*", starter, re.S)[0]
-    definition, renamed = re.subn(
-        r"\bclass\s+Solution\b", "class LC_SOLUTION_NAME()", starter[len(preamble):], count=1,
-    )
-    if renamed:
-        preamble = '#include "solution_name.hpp"\n' + preamble
-
+    method_name = leetcode_fetch.get_method_name(problem_details)
     variables = {
         "____problem_name____": problem_number_str,
-        "____solution_preamble____": f"// https://leetcode.com/problems/{slug}/\n\n{preamble}".rstrip(),
-        "____solution_definition____": definition.rstrip(),
-        "____method_name____": leetcode_fetch.get_method_name(problem_details),
+        "____problem_slug____": slug,
+        "____solution_definition____": format_solution_starter(starter, method_name).rstrip(),
+        "____method_name____": method_name,
         "____test_data____": test_data,
     }
     for src_path in template_dir.rglob("*"):

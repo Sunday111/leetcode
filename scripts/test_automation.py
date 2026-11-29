@@ -127,6 +127,8 @@ class EmbedIncludesTests(unittest.TestCase):
 
 
 class CreateSolutionTests(unittest.TestCase):
+    entry_attributes = '[[gnu::target("arch=skylake"), gnu::flatten, gnu::no_sanitize_address]]'
+
     def test_leetcode_project_has_one_self_contained_test_file(self):
         with tempfile.TemporaryDirectory(prefix="leetcode-create-") as directory:
             with patch.object(automation, "CODE_DIR", Path(directory)):
@@ -154,14 +156,27 @@ class CreateSolutionTests(unittest.TestCase):
             header = (project / "0042.hpp").read_text()
             self.assertIn('#include "solution_name.hpp"', header)
             self.assertIn("class LC_SOLUTION_NAME()", header)
-            self.assertLess(header.index("#include <vector>"), header.index("LC_SKYLAKE_BEGIN"))
-            self.assertIn("LC_SKYLAKE_BEGIN\nclass SolutionHelper", header)
-            self.assertTrue(header.rstrip().endswith("LC_SKYLAKE_END"))
-            self.assertIn("class SolutionHelper", header)
-            self.assertIn("int next(int x) { return x + 1; }", header)
+            self.assertEqual(header.count(self.entry_attributes), 1)
+            self.assertIn("class SolutionHelper {}; class LC_SOLUTION_NAME() { public: "
+                          + self.entry_attributes + " int next(int x) { return x + 1; }", header)
             self.assertNotIn("class Solution {", header)
             metadata = json.loads((project / "0042.json").read_text())
             self.assertEqual(metadata["path_to_solution_header"], "0042.hpp")
+
+    def test_only_metadata_entry_gets_attributes(self):
+        starter = ("/** struct TreeNode { TreeNode(); }; */\n"
+                   "class Helper { public: int run(); };\n"
+                   "class Solution final : public Helper {\npublic:\n"
+                   "    int other() { return run(); }\n"
+                   "    // run() is the entry point.\n"
+                   "    long long\n    run() { return 1; }\n};")
+        details = {"data": {"question": {"metaData": json.dumps({"name": "run"}),
+                                         "codeSnippets": [{"langSlug": "cpp", "code": starter}]}}}
+        method = automation.leetcode_fetch.get_method_name(details)
+        header = automation.format_solution_starter(starter, method)
+        expected = starter.replace("class Solution final", "class LC_SOLUTION_NAME() final")
+        expected = expected.replace("    long long", "    " + self.entry_attributes + "\n    long long")
+        self.assertEqual(header, '#include "solution_name.hpp"\n\n' + expected)
 
     def test_leetcode_project_preserves_named_design_class(self):
         starter = "class ParkingSystem { public: explicit ParkingSystem(int) {} };"
@@ -177,7 +192,7 @@ class CreateSolutionTests(unittest.TestCase):
                     project = automation.create_leetcode_project(
                         {}, 1603, False, automation.SCRIPTS_DIR / "leetcode_solution_template")
             header = (project / "1603.hpp").read_text()
-            self.assertIn("LC_SKYLAKE_BEGIN\n" + starter + "\nLC_SKYLAKE_END", header)
+            self.assertTrue(header.rstrip().endswith(starter))
             self.assertNotIn("LC_SOLUTION_NAME", header)
 
     def test_generic_project_still_has_one_test_file(self):
@@ -193,8 +208,7 @@ class CreateSolutionTests(unittest.TestCase):
             self.assertIn("texample::name", tests)
             header = (project / "example.hpp").read_text()
             self.assertIn('#include "solution_name.hpp"', header)
-            self.assertIn("LC_SKYLAKE_BEGIN\nclass LC_SOLUTION_NAME()", header)
-            self.assertTrue(header.rstrip().endswith("LC_SKYLAKE_END"))
+            self.assertIn(self.entry_attributes + "\n    static int solve();", header)
 
 
 if __name__ == "__main__":

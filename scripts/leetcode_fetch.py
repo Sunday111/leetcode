@@ -48,6 +48,7 @@ def problem_details_by_slug(slug: str) -> dict:
       question(titleSlug: $titleSlug) {
         questionId
         title
+        metaData
         codeSnippets {
           lang
           langSlug
@@ -83,6 +84,9 @@ def get_cpp_template(details: dict) -> str | None:
 
 
 def get_method_name(details: dict) -> str | None:
+    metadata = json.loads(details["data"]["question"].get("metaData") or "{}")
+    if name := metadata.get("name"):
+        return name
     template = get_cpp_template(details)
     if template:
         end = template.find("(")

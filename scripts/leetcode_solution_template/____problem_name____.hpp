@@ -1,6 +1,3 @@
-____solution_preamble____
-#include "solution_target.hpp"
+// https://leetcode.com/problems/____problem_slug____/
 
-LC_SKYLAKE_BEGIN
 ____solution_definition____
-LC_SKYLAKE_END
