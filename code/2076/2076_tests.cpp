@@ -1,4 +1,5 @@
 #include "2076.hpp"
+#include "2076_2.hpp"
 #include "solution_tests.hpp"
 #include "test_cases_helpers.hpp"
 
@@ -30,7 +31,7 @@ inline static const auto kCases = parse_test_cases<kMethodToTest>(R"(
 [true,true,false,true,false,true,true,true]
 )");
 
-using t2076 = SolutionTests<Solution>;
+using t2076 = SolutionTests<Solution, Solution_2>;
 
 TEST_P(t2076, Test)
 {
