@@ -10,7 +10,7 @@
 
 // NOLINTBEGIN
 static constexpr u64 BIAS = 0x6060606060606060ull, EXT = 0x1F1F1F1F1F1F1F1Full;
-[[gnu::hot, gnu::target("bmi2")]]
+[[gnu::flatten, gnu::hot, gnu::target("bmi2")]]
 inline u64 packStr(const std::string& s) noexcept
 {
     const char* c8 = s.c_str();
@@ -51,7 +51,7 @@ inline u64 packStr(const std::string& s) noexcept
     return r;
 }
 
-[[gnu::hot, gnu::target("bmi2")]]
+[[gnu::flatten, gnu::hot, gnu::target("bmi2")]]
 inline std::string unpackStr(const u64 v) noexcept
 {
     std::string r(10, '\0');

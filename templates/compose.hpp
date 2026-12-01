@@ -6,20 +6,25 @@
 #include "functional.hpp"
 
 template <typename Inner, typename Outer>
-static constexpr auto compose(Outer&& inner, Inner&& outer) noexcept
+[[gnu::always_inline]] static constexpr auto compose(
+    Outer&& inner,
+    Inner&& outer) noexcept
 {
     if constexpr (std::is_lvalue_reference_v<Inner>)
     {
         if constexpr (std::is_lvalue_reference_v<Outer>)
         {
-            return [&]<typename... Args>(Args&&... args) -> decltype(auto)
+            return [&]<typename... Args> [[gnu::always_inline]] (
+                       Args&&... args) -> decltype(auto)
             {
                 return (outer(inner(std::forward<Args>(args)...)));
             };
         }
         else
         {
-            return [&, inner_ = std::forward<Outer>(inner)]<typename... Args>(
+            return [&,
+                    inner_ = std::forward<Outer>(
+                        inner)]<typename... Args> [[gnu::always_inline]] (
                        Args&&... args) -> decltype(auto)
             {
                 return (outer(inner_(std::forward<Args>(args)...)));
@@ -30,7 +35,9 @@ static constexpr auto compose(Outer&& inner, Inner&& outer) noexcept
     {
         if constexpr (std::is_lvalue_reference_v<Outer>)
         {
-            return [&, outer_ = std::forward<Inner>(outer)]<typename... Args>(
+            return [&,
+                    outer_ = std::forward<Inner>(
+                        outer)]<typename... Args> [[gnu::always_inline]] (
                        Args&&... args) -> decltype(auto)
             {
                 return (outer_(inner(std::forward<Args>(args)...)));
@@ -39,7 +46,8 @@ static constexpr auto compose(Outer&& inner, Inner&& outer) noexcept
         else
         {
             return [outer_ = std::forward<Inner>(outer),
-                    inner_ = std::forward<Outer>(inner)]<typename... Args>(
+                    inner_ = std::forward<Outer>(
+                        inner)]<typename... Args> [[gnu::always_inline]] (
                        Args&&... args) -> decltype(auto)
             {
                 return (outer_(inner_(std::forward<Args>(args)...)));

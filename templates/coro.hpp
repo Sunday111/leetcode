@@ -4,7 +4,7 @@
 #include <print>
 #include <source_location>
 
-void print_location(
+[[gnu::flatten]] void print_location(
     const std::source_location location = std::source_location::current())
 {
     std::println(
@@ -29,19 +29,21 @@ struct GeneratorPromiseBase
     using FinalPromise = FinalPromiseT<YieldType, ReturnType>;
     using Generator = Generator<YieldType, ReturnType>;
 
-    [[nodiscard]] constexpr std::suspend_never initial_suspend() noexcept
+    [[nodiscard, gnu::always_inline]] constexpr std::suspend_never
+    initial_suspend() noexcept
     {
         print_location();
         return {};
     }
 
-    [[nodiscard]] constexpr std::suspend_always final_suspend() noexcept
+    [[nodiscard, gnu::always_inline]] constexpr std::suspend_always
+    final_suspend() noexcept
     {
         print_location();
         return {};
     }
 
-    Generator get_return_object()
+    [[gnu::always_inline]] Generator get_return_object()
     {
         print_location();
         return Generator(
@@ -49,14 +51,14 @@ struct GeneratorPromiseBase
                 *static_cast<FinalPromise*>(this)));
     }
 
-    void unhandled_exception() noexcept
+    [[gnu::always_inline]] void unhandled_exception() noexcept
     {
         print_location();
         std::abort();
     }
 
     template <typename... Args>
-    auto yield_value(Args&&... args)
+    [[gnu::always_inline]] auto yield_value(Args&&... args)
     {
         print_location();
         yield_val = YieldType{std::forward<Args>(args)...};
@@ -73,7 +75,7 @@ struct GeneratorPromiseR
     using Generator = Generator<YieldType, ReturnType>;
 
     template <typename... Args>
-    void return_value(Args&&... args)
+    [[gnu::always_inline]] void return_value(Args&&... args)
     {
         print_location();
         ret_val = ReturnType{std::forward<Args>(args)...};
@@ -86,7 +88,7 @@ template <typename YieldType, typename ReturnType>
 struct GeneratorPromiseV
     : public GeneratorPromiseBase<GeneratorPromiseV, YieldType, ReturnType>
 {
-    void return_void() { print_location(); }
+    [[gnu::always_inline]] void return_void() { print_location(); }
 };
 
 template <
@@ -101,16 +103,19 @@ struct GeneratorBase
         GeneratorPromiseR<YieldType, ReturnType>>;
     using Handle = std::coroutine_handle<promise_type>;
 
-    explicit GeneratorBase(Handle h) : handle(h) { print_location(); }
+    [[gnu::always_inline]] explicit GeneratorBase(Handle h) : handle(h)
+    {
+        print_location();
+    }
     GeneratorBase(const GeneratorBase&) = delete;
-    GeneratorBase(GeneratorBase&&) = default;
-    ~GeneratorBase()
+    [[gnu::always_inline]] GeneratorBase(GeneratorBase&&) = default;
+    [[gnu::flatten]] ~GeneratorBase()
     {
         print_location();
         if (handle) handle.destroy();
     }
 
-    void resume() { handle.resume(); }
+    [[gnu::always_inline]] void resume() { handle.resume(); }
 
     Handle handle;
 };
@@ -125,14 +130,17 @@ struct Generator<
     using Super = GeneratorBase<Generator, YieldType, ReturnType>;
     using Super::Super;
 
-    const ReturnType& get_return_value() const
+    [[gnu::always_inline]] const ReturnType& get_return_value() const
     {
         return this->handle.promise().ret_val;
     }
 
-    ReturnType& get_return_value() & { return this->handle.promise().ret_val; }
+    [[gnu::always_inline]] ReturnType& get_return_value() &
+    {
+        return this->handle.promise().ret_val;
+    }
 
-    ReturnType get_return_value() &&
+    [[gnu::always_inline]] ReturnType get_return_value() &&
     {
         return std::move(this->handle.promise().ret_val);
     }

@@ -169,10 +169,10 @@ SIGNATURE_METHOD_SPECIALIZATION(const volatile&& noexcept)
 #undef SIGNATURE_METHOD_SPECIALIZATION
 
 #ifndef SIGNATURE_TEST_METHOD
-#define SIGNATURE_TEST_METHOD(pre_qualifiers, name, qualifiers) \
-    pre_qualifiers int name(float, double) qualifiers           \
-    {                                                           \
-        return 42;                                              \
+#define SIGNATURE_TEST_METHOD(pre_qualifiers, name, qualifiers)              \
+    [[gnu::always_inline]] pre_qualifiers int name(float, double) qualifiers \
+    {                                                                        \
+        return 42;                                                           \
     }
 #else
 static_assert(false, "Name collision with test macro");
