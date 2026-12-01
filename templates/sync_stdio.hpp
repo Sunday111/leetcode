@@ -4,7 +4,7 @@
 
 #include <iostream>
 
-inline auto init = []()
+inline auto init = [] [[gnu::flatten]] ()
 {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);

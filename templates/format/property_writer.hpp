@@ -9,12 +9,16 @@ template <typename FmtContext>
 struct PropertyWriter
 {
     using Iterator = typename FmtContext::iterator;
-    explicit PropertyWriter(FmtContext& ctx) : ctx_(ctx), out(ctx.out()) {}
+    [[gnu::always_inline]] explicit PropertyWriter(FmtContext& ctx)
+        : ctx_(ctx),
+          out(ctx.out())
+    {
+    }
 
-    void Begin() { out = std::format_to(out, "{{"); }
+    [[gnu::always_inline]] void Begin() { out = std::format_to(out, "{{"); }
 
     template <typename Key, typename Value>
-    void Prop(Key&& name, Value&& value)
+    [[gnu::flatten]] void Prop(Key&& name, Value&& value)
     {
         if (written_any)
         {
@@ -29,7 +33,10 @@ struct PropertyWriter
         written_any = true;
     }
 
-    auto End() { return out = std::format_to(out, "}}"); }
+    [[gnu::always_inline]] auto End()
+    {
+        return out = std::format_to(out, "}}");
+    }
 
     FmtContext& ctx_;
     Iterator out;

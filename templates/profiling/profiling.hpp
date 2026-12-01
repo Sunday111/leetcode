@@ -62,7 +62,7 @@ struct SourceInfo
 class Profiler
 {
 public:
-    static Profiler& Instance()
+    [[gnu::always_inline]] static Profiler& Instance()
     {
         static Profiler instance;
         return instance;
@@ -74,7 +74,7 @@ public:
     FrameId current_frame_id = kInvalidId;
     FrameId last_child_frame_id = kInvalidId;
 
-    [[nodiscard]] inline FrameId BeginFrame(SourceId src_id)
+    [[nodiscard, gnu::flatten]] inline FrameId BeginFrame(SourceId src_id)
     {
         FrameId current_id = CreateFrame(src_id);
 
@@ -99,7 +99,9 @@ public:
         return current_id;
     }
 
-    void EndFrame([[maybe_unused]] FrameId current_id, FrameId parent_id)
+    [[gnu::flatten]] void EndFrame(
+        [[maybe_unused]] FrameId current_id,
+        FrameId parent_id)
     {
         auto& current = frames[current_id.GetValue()];
         current.finish = Clock::now();
@@ -116,7 +118,8 @@ public:
         current_frame_id = parent_id;
     }
 
-    void Start(std::source_location location = std::source_location::current())
+    [[gnu::flatten]] void Start(
+        std::source_location location = std::source_location::current())
     {
         assert(!current_frame_id.IsValid() && !last_child_frame_id.IsValid());
         frames.clear();
@@ -130,32 +133,35 @@ public:
         current_frame_id = root_frame_id;
     }
 
-    void Finish()
+    [[gnu::flatten]] void Finish()
     {
         assert(root_frame_id.IsValid() && current_frame_id == root_frame_id);
         EndFrame(root_frame_id, kInvalidId);
         last_child_frame_id = kInvalidId;
     }
 
-    [[nodiscard]] inline SourceId RegisterSource(SourceInfo&& info)
+    [[nodiscard, gnu::flatten]] inline SourceId RegisterSource(
+        SourceInfo&& info)
     {
         SourceId id = SourceId::FromValue(static_cast<u32>(sources.size()));
         sources.emplace_back(std::move(info));  // NOLINT
         return id;
     }
 
-    [[nodiscard]] inline constexpr auto& GetSources() const noexcept
+    [[nodiscard, gnu::always_inline]] inline constexpr auto& GetSources()
+        const noexcept
     {
         return sources;
     }
 
-    [[nodiscard]] inline constexpr auto& GetFrames() const noexcept
+    [[nodiscard, gnu::always_inline]] inline constexpr auto& GetFrames()
+        const noexcept
     {
         return frames;
     }
 
 private:
-    [[nodiscard]] FrameId CreateFrame(SourceId src)
+    [[nodiscard, gnu::flatten]] FrameId CreateFrame(SourceId src)
     {
         FrameId frame_id =
             FrameId::FromValue(static_cast<FrameId::Repr>(frames.size()));
@@ -163,18 +169,18 @@ private:
         return frame_id;
     }
 
-    Profiler() {}
+    [[gnu::always_inline]] Profiler() {}
     std::deque<SourceInfo> sources;
     std::deque<Frame> frames;
 };
 
-template <auto = []{}>
+template <auto = [] [[gnu::always_inline]] {}>
 struct Scope
 {
     FrameId current = kInvalidId;
     FrameId parent = kInvalidId;
 
-    explicit Scope(
+    [[gnu::flatten]] explicit Scope(
         std::string_view short_name,
         std::source_location location =
             std::source_location::current()) noexcept
@@ -189,7 +195,10 @@ struct Scope
         current = p.BeginFrame(src_id);
     }
 
-    ~Scope() noexcept { Profiler::Instance().EndFrame(current, parent); }
+    [[gnu::always_inline]] ~Scope() noexcept
+    {
+        Profiler::Instance().EndFrame(current, parent);
+    }
 };
 
 }  // namespace profiling

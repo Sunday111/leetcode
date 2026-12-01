@@ -9,7 +9,7 @@ template <typename T>
 struct Quoted
 {
     template <typename FmtContext>
-    constexpr auto FormatTo(FmtContext& ctx) const
+    [[gnu::always_inline]] constexpr auto FormatTo(FmtContext& ctx) const
     {
         return std::format_to(ctx.out(), "\"{}\"", value);
     }

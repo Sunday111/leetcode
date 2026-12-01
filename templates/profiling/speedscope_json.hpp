@@ -12,7 +12,7 @@ namespace profiling
 struct SpeedScopeFrame
 {
     template <typename FmtContext>
-    constexpr auto FormatTo(FmtContext& ctx) const
+    [[gnu::flatten]] constexpr auto FormatTo(FmtContext& ctx) const
     {
         using format_utils::PropertyWriter;
         using format_utils::Quoted;
@@ -35,7 +35,7 @@ struct SpeedScopeFrame
 struct SpeedScopeShared
 {
     template <typename FmtContext>
-    constexpr auto FormatTo(FmtContext& ctx) const
+    [[gnu::flatten]] constexpr auto FormatTo(FmtContext& ctx) const
     {
         using format_utils::PropertyWriter;
         using format_utils::Quoted;
@@ -46,7 +46,8 @@ struct SpeedScopeShared
             Quoted{"frames"},
             p.GetSources() |
                 std::views::transform(
-                    [&](const SourceInfo& source) -> SpeedScopeFrame
+                    [&] [[gnu::always_inline]] (
+                        const SourceInfo& source) -> SpeedScopeFrame
                     {
                         return SpeedScopeFrame{
                             .name = source.name,
@@ -65,7 +66,7 @@ struct SpeedScopeShared
 struct SpeedScopeEvent
 {
     template <typename FmtContext>
-    constexpr auto FormatTo(FmtContext& ctx) const
+    [[gnu::flatten]] constexpr auto FormatTo(FmtContext& ctx) const
     {
         using format_utils::PropertyWriter;
         using format_utils::Quoted;
@@ -86,7 +87,7 @@ struct SpeedScopeEvent
 struct SpeedScopeProfile
 {
     template <typename FmtContext>
-    constexpr auto FormatTo(FmtContext& ctx) const
+    [[gnu::flatten]] constexpr auto FormatTo(FmtContext& ctx) const
     {
         using format_utils::PropertyWriter;
         using format_utils::Quoted;
@@ -94,7 +95,7 @@ struct SpeedScopeProfile
         auto& root = p.GetFrames()[p.root_frame_id.GetValue()];
         auto start_time = root.start;
 
-        auto get_ns = [&](TimePoint t) -> long long
+        auto get_ns = [&] [[gnu::always_inline]] (TimePoint t) -> long long
         {
             return std::chrono::duration_cast<std::chrono::nanoseconds>(
                        t - start_time)
@@ -111,7 +112,9 @@ struct SpeedScopeProfile
 
         std::vector<SpeedScopeEvent> events;
         events.reserve(p.GetFrames().size() * 2);
-        [&](this auto&& self, profiling::FrameId node_id) -> void
+        [&] [[gnu::flatten]] (
+            this auto&& self,
+            profiling::FrameId node_id) -> void
         {
             auto& node = p.GetFrames()[node_id.GetValue()];
             auto child_id = node.child;
@@ -148,7 +151,7 @@ struct SpeedScopeProfile
 struct SpeedScopeJSON
 {
     template <typename FmtContext>
-    constexpr auto FormatTo(FmtContext& ctx) const
+    [[gnu::flatten]] constexpr auto FormatTo(FmtContext& ctx) const
     {
         using format_utils::PropertyWriter;
         using format_utils::Quoted;

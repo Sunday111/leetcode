@@ -13,7 +13,9 @@ inline static constexpr NoNewLineTag no_new_line{};
 // as the first parameter
 template <bool enabled>
 inline static constexpr auto Logger = Overload{
-    []<typename... Args>(std::format_string<Args...> fmt, Args&&... args)
+    []<typename... Args> [[gnu::flatten]] (
+        std::format_string<Args...> fmt,
+        Args&&... args)
     {
         if constexpr (enabled)
         {
@@ -21,7 +23,7 @@ inline static constexpr auto Logger = Overload{
         }
     },
 
-    []<typename... Args>(
+    []<typename... Args> [[gnu::flatten]] (
         NoNewLineTag,
         std::format_string<Args...> fmt,
         Args&&... args)

@@ -15,7 +15,7 @@ concept Formattable = IsFormattable<T>::value;
 
 struct FormatterWithEmptyParse
 {
-    constexpr auto parse(std::format_parse_context& ctx)
+    [[gnu::flatten]] constexpr auto parse(std::format_parse_context& ctx)
     {
         auto i = ctx.begin(), end = ctx.end();
         if (i != end && *i != '}') throw std::format_error("invalid format");
@@ -38,8 +38,9 @@ struct FormatterWithEmptyParse
     struct std::formatter<TypeName> : format_utils::FormatterWithEmptyParse \
     {                                                                       \
         template <typename FmtContext>                                      \
-        constexpr auto format(const TypeName& value, FmtContext& ctx) const \
-            -> decltype(ctx.out())                                          \
+        [[gnu::always_inline]] constexpr auto format(                       \
+            const TypeName& value,                                          \
+            FmtContext& ctx) const -> decltype(ctx.out())                   \
         {                                                                   \
             value.Method(ctx);                                              \
             return ctx.out();                                               \
@@ -57,8 +58,9 @@ struct FormatterWithEmptyParse
     struct std::formatter<TypeName<X>> : format_utils::FormatterWithEmptyParse \
     {                                                                          \
         template <typename FmtContext>                                         \
-        constexpr auto format(const TypeName<X>& value, FmtContext& ctx) const \
-            -> decltype(ctx.out())                                             \
+        [[gnu::always_inline]] constexpr auto format(                          \
+            const TypeName<X>& value,                                          \
+            FmtContext& ctx) const -> decltype(ctx.out())                      \
         {                                                                      \
             value.Method(ctx);                                                 \
             return ctx.out();                                                  \
