@@ -4,7 +4,7 @@
 
 #include "integral_aliases.hpp"
 
-inline constexpr auto kFactorial64 = []
+inline constexpr auto kFactorial64 = [] [[gnu::always_inline]]
 {
     std::array<u64, 21> r;  // NOLINT
     r[0] = 1;

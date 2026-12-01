@@ -17,7 +17,7 @@ struct PyramidBitset
     static constexpr size_t kWordSize = sizeof(Word) * 8;
     static constexpr u8 kMask = kWordSize - 1;
     static constexpr int kShift = ::ctr_zero(kWordSize);
-    static constexpr size_t kNumLayers = []
+    static constexpr size_t kNumLayers = [] [[gnu::always_inline]]
     {
         size_t layers = 1;
         for (size_t n = capacity; n > kWordSize; n = ceil_div(n, kWordSize))
@@ -35,7 +35,7 @@ private:
         size_t total;
     };
 
-    static constexpr Layout kLayout = []
+    static constexpr Layout kLayout = [] [[gnu::always_inline]]
     {
         Layout layout{};
         for (size_t i = 0, x = capacity; i != kNumLayers; ++i)

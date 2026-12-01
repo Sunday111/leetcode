@@ -38,7 +38,8 @@ template <
                 data,
                 data + n,
                 std::less{},
-                [](T v) { return (v >> skip_bits) & mask; });
+                [] [[gnu::always_inline]] (T v)
+                { return (v >> skip_bits) & mask; });
         }
         return;
     }

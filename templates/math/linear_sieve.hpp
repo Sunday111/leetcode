@@ -13,7 +13,7 @@ template <
     u32 limit,
     std::unsigned_integral Factor,
     std::unsigned_integral Prime>
-constexpr u32
+[[gnu::flatten]] constexpr u32
 linear_sieve(Factor* spf, Prime* primes, [[maybe_unused]] u32 capacity) noexcept
 {
     static_assert(limit <= std::numeric_limits<Factor>::max());

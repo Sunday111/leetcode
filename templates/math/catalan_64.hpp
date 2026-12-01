@@ -5,7 +5,7 @@
 
 #include "integral_aliases.hpp"
 
-inline constexpr auto kCatalan64 = []
+inline constexpr auto kCatalan64 = [] [[gnu::always_inline]]
 {
     std::array<u64, 37> values{};
     values.front() = 1;

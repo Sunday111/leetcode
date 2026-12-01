@@ -11,7 +11,7 @@ template <
     u32 max_length,
     typename Index = UintForValue<max_length>>
     requires(std::numeric_limits<Index>::max() >= max_length)
-[[nodiscard]] inline constexpr Index lcs_length(
+[[nodiscard, gnu::flatten]] inline constexpr Index lcs_length(
     std::span<Index, max_length * 2> dp,
     std::span<const Value> a,
     std::span<const Value> b) noexcept

@@ -25,7 +25,7 @@ adaptive_sort_indices_by(I* indices, u32 n, Proj proj) noexcept
 
     if (n < 256)
     {
-        const auto field = [&](const I& index)
+        const auto field = [&] [[gnu::always_inline]] (const I& index)
         {
             if constexpr (key_bits == sizeof(Key) * 8)
             {

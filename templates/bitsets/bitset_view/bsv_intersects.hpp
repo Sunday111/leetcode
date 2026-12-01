@@ -14,7 +14,7 @@ template <
     requires std::same_as<std::remove_cv_t<LWord>, std::remove_cv_t<RWord>> &&
              (lhs_extent == rhs_extent || lhs_extent == kDynamicExtent ||
               rhs_extent == kDynamicExtent)
-[[nodiscard]] constexpr bool bsv_intersects(
+[[nodiscard, gnu::always_inline]] constexpr bool bsv_intersects(
     BitsetView<LWord, lhs_extent> lhs,
     BitsetView<RWord, rhs_extent> rhs) noexcept
 {

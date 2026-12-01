@@ -7,7 +7,7 @@
 #include "mod/mod_int_inv.hpp"
 
 template <std::size_t size>
-inline constexpr auto mod_int_inv_precompute(
+[[gnu::always_inline]] inline constexpr auto mod_int_inv_precompute(
     const std::array<ModInt, size>& divisors)
 {
     std::array<ModInt, size> inverses;

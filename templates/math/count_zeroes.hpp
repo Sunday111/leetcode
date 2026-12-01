@@ -2,7 +2,7 @@
 
 #include "integral_aliases.hpp"
 
-inline u64 count_numbers_with_zeroes(u64 n)
+[[gnu::always_inline]] inline u64 count_numbers_with_zeroes(u64 n)
 {
     if (n <= 0) return 0;
 

@@ -7,7 +7,7 @@
 // last.
 template <std::integral T, typename Predicate>
     requires(!std::same_as<T, bool>)
-[[nodiscard]] constexpr T
+[[nodiscard, gnu::flatten]] constexpr T
 lower_bound(T first, T last, Predicate&& predicate) noexcept(
     noexcept(static_cast<bool>(predicate(first))))
 {

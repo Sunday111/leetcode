@@ -8,7 +8,7 @@
 #include "mod/mod_int_mul.hpp"
 
 template <std::size_t lim_factorial>
-constexpr ModInt binomial_coefficient(
+[[gnu::always_inline]] constexpr ModInt binomial_coefficient(
     const std::array<ModInt, lim_factorial>& factorials,
     const std::array<ModInt, lim_factorial>& inverse_factorials,
     u32 n,

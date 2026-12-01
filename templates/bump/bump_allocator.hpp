@@ -55,7 +55,7 @@ struct BumpAllocator
 {
     using value_type = T;
 
-    BumpAllocator() = default;
+    [[gnu::always_inline]] BumpAllocator() = default;
 
     template <class U>
     [[gnu::always_inline]] inline explicit constexpr BumpAllocator(

@@ -19,7 +19,7 @@ public:
     static constexpr u32 kHashMask = capacity - 1;
     static constexpr std::hash<std::decay_t<Key>> kHasher{};
 
-    constexpr void Init() noexcept
+    [[gnu::flatten]] constexpr void Init() noexcept
     {
         Value empty{};
         key_proj(empty) = empty_key;

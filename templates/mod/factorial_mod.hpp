@@ -6,7 +6,7 @@
 #include "mod/mod_int_mul.hpp"
 
 template <u32 max_index>
-inline constexpr auto factorials_mods()
+[[gnu::always_inline]] inline constexpr auto factorials_mods()
 {
     std::array<ModInt, max_index + 1> r;  // NOLINT
     r[0] = ModInt{1};

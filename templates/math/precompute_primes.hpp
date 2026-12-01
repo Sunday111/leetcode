@@ -8,7 +8,7 @@
 
 template <u32 limit, std::unsigned_integral Prime = UintForValue<limit>>
     requires(limit <= std::numeric_limits<Prime>::max())
-[[nodiscard]] consteval auto precompute_primes() noexcept
+[[nodiscard, gnu::always_inline]] consteval auto precompute_primes() noexcept
 {
     if constexpr (limit < 2)
     {
@@ -16,7 +16,7 @@ template <u32 limit, std::unsigned_integral Prime = UintForValue<limit>>
     }
     else
     {
-        constexpr auto composite = []
+        constexpr auto composite = [] [[gnu::always_inline]]
         {
             RawArray<bool, limit / 2 + limit % 2> flags{};
             flags.data[0] = true;  // 1 is not prime.
@@ -31,7 +31,7 @@ template <u32 limit, std::unsigned_integral Prime = UintForValue<limit>>
             return flags;
         }();
 
-        constexpr auto count = [](const auto& flags)
+        constexpr auto count = [] [[gnu::always_inline]] (const auto& flags)
         {
             u32 n = 1;  // Include 2.
             for (bool marked : flags.data) n += !marked;
