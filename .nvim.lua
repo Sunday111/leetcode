@@ -294,6 +294,17 @@ end, {
     nargs = 1
 })
 
+vim.api.nvim_create_user_command("CreateGenericSolution", function(opts)
+    local cmd = automation_cmd("create_generic", "--name", opts.args)
+    vim.system(cmd, { text = true }, vim.schedule_wrap(function(result)
+        if result.code ~= 0 then
+            vim.notify(vim.trim(result.stderr), vim.log.levels.ERROR)
+            return
+        end
+        vim.cmd.edit(vim.fn.fnameescape(vim.trim(result.stdout)))
+    end))
+end, { nargs = 1, desc = "Create and open a bare C++ solution" })
+
 vim.api.nvim_create_user_command("RemoveCR", function()
     local buf = vim.api.nvim_get_current_buf()
 

@@ -293,6 +293,9 @@ def main():
     create_leetcode.add_argument("--name", type=str, required=True)
     create_leetcode.add_argument("--override", type=bool, required=False, default=False)
 
+    create_generic = subparsers.add_parser('create_generic')
+    create_generic.add_argument('--name', required=True)
+
     update_projects_list_parser = subparsers.add_parser('update_projects_list')
 
     embed_includes_parser = subparsers.add_parser('embed_includes')
@@ -312,6 +315,20 @@ def main():
         case 'create':
             project_dir = create_project(args.name, args.override, template_dir=SCRIPTS_DIR / 'solution_template')
             update_projects_list()
+        case 'create_generic':
+            name = re.sub(r'[\s-]+', '_', args.name.strip())
+            if not re.fullmatch(r'[a-zA-Z0-9_]+', name):
+                create_generic.error('use letters, digits, spaces, hyphens or underscores in the name')
+            project_dir = CODE_DIR / name
+            try:
+                project_dir.mkdir()
+            except FileExistsError:
+                create_generic.error(f'project already exists: {project_dir}')
+            templates = SCRIPTS_DIR / 'generic_solution_template'
+            for src in [SCRIPTS_DIR / 'solution_template' / 'CMakeLists.txt', *templates.iterdir()]:
+                patch_file(src, project_dir, {'____problem_name____': name})
+            update_projects_list()
+            print(project_dir / f'{name}.hpp')
         case 'create_leetcode':
             all_problems = leetcode_get_all_problems()
             project_dir = create_leetcode_project(
