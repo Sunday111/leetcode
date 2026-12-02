@@ -6,7 +6,7 @@
 #include "bitsets/bitset_view/bsv_set.hpp"
 #include "integral_aliases.hpp"
 #include "solution_name.hpp"
-#include "swap_if.hpp"
+#include "swp.hpp"
 #include "union_find.hpp"
 
 class LC_SOLUTION_NAME(_2)
@@ -54,7 +54,7 @@ class LC_SOLUTION_NAME(_2)
             const bool allow = a == b || !bsv_intersects(foes(a), allies(b));
             *out++ = allow;
             if (!allow || a == b) continue;
-            swap_if(nodes[a].size < nodes[b].size, a, b);
+            swp(a, b, nodes[a].size < nodes[b].size);
             nodes[b].parent = a;
             nodes[a].size += nodes[b].size;
             bsv_inplace_or(allies(a), allies(b));

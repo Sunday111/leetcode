@@ -7,7 +7,7 @@
 #include "cast/cast.hpp"
 #include "integral_aliases.hpp"
 #include "namespaces.hpp"
-#include "swap_if.hpp"
+#include "swp.hpp"
 
 struct UFNode
 {
@@ -49,10 +49,10 @@ public:
             return root;
         };
 
-        for (auto& swp : swaps)
+        for (auto& pair : swaps)
         {
-            u32 ra = find(swp[0]), rb = find(swp[1]);
-            swap_if(nodes[rb].size < nodes[ra].size, ra, rb);
+            u32 ra = find(pair[0]), rb = find(pair[1]);
+            swp(ra, rb, nodes[rb].size < nodes[ra].size);
             auto &a = nodes[ra], &b = nodes[rb];
             a.parent = rb;
             b.size += a.size & -u32{ra != rb};

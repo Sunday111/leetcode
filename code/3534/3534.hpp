@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "integral_aliases.hpp"
-#include "swap_if.hpp"
+#include "swp.hpp"
 
 namespace stdr = std::ranges;
 namespace stdv = std::views;
@@ -87,7 +87,7 @@ public:
                 continue;
             }
 
-            swap_if(i > j, i, j);
+            swp(i, j, i > j);
 
             if (up[lim_k - 1][up[lim_k - 1][i]] < j)
             {

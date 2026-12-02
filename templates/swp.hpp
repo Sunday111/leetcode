@@ -2,12 +2,12 @@
 
 #include <concepts>
 
-// Swaps a and b if condition is true. Only for integers. Branchless
-inline static constexpr auto swap_if =
+// Branchless integer swap.
+inline static constexpr auto swp =
     []<std::integral Int> [[gnu::always_inline]] (
-        bool condition,
         Int& a,
-        Int& b) noexcept
+        Int& b,
+        bool condition = true) noexcept
 {
     Int mask = static_cast<Int>(static_cast<Int>(a ^ b) & -Int{condition});
     a ^= mask, b ^= mask;

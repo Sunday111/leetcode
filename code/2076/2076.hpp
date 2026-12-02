@@ -6,7 +6,7 @@
 #include "bitsets/bitset_view/bsv_set.hpp"
 #include "integral_aliases.hpp"
 #include "solution_name.hpp"
-#include "swap_if.hpp"
+#include "swp.hpp"
 
 class LC_SOLUTION_NAME()
 {
@@ -93,7 +93,7 @@ class LC_SOLUTION_NAME()
             *output++ = !conflict;
             if (conflict) continue;
 
-            swap_if(nodes[i].size < nodes[j].size, i, j);
+            swp(i, j, nodes[i].size < nodes[j].size);
             nodes[j].parent = i & 0xffff;
             nodes[i].size += nodes[j].size;
             bsv_inplace_or(allies(i), allies(j));

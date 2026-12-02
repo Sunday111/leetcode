@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <string>
 
-#include "swap_if.hpp"
+#include "swp.hpp"
 
 class Solution
 {
@@ -16,7 +16,7 @@ public:
         {
             char &ci = s[i], &cj = s[j];
             bool bi = std::isalpha(ci), bj = std::isalpha(cj), bx = bi && bj;
-            swap_if(bx, ci, cj);
+            swp(ci, cj, bx);
             i += bx || !bi;
             j -= bx || !bj;
         }
@@ -24,7 +24,7 @@ public:
         {
             char &ci = s[i], &cj = s[j];
             bool bi = !std::isalpha(ci), bj = !std::isalpha(cj), bx = bi && bj;
-            swap_if(bx, ci, cj);
+            swp(ci, cj, bx);
             i += bx || !bi;
             j -= bx || !bj;
         }
