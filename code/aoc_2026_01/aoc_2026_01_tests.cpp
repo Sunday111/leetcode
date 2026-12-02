@@ -3,14 +3,16 @@
 #include "aoc_2026_01.hpp"
 #include "input.hpp"
 
-TEST(taoc_2026_01, Example)
+TEST(taoc_2026_01, Part1)
 {
-    auto result = Solution{}.run(example_input);
-    ASSERT_EQ(result, 186276);
+    auto f = run<std::greater<>>;
+    ASSERT_EQ(f(example_input), 186276);
+    ASSERT_EQ(f(full_input), 689672100);
 }
 
-TEST(taoc_2026_01, Full)
+TEST(taoc_2026_01, Part2)
 {
-    auto result = Solution{}.run(full_input);
-    ASSERT_EQ(result, 689672100);
+    auto f = run<std::less<>>;
+    ASSERT_EQ(f(example_input), 193050);
+    ASSERT_EQ(f(full_input), 157068288);
 }
