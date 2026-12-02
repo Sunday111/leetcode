@@ -6,29 +6,26 @@
 
 #include "integral_aliases.hpp"
 
-constexpr std::string_view rep = "roygbv";
-constexpr u32 t = rep.size();
-
-inline static constexpr auto part1 = [](std::string_view program)
+u32 part1(std::string_view program)
 {
-    u32 f[127];
-    for (u32 i = 0; i != t; ++i) f[rep[i]] = i;
+    constexpr std::string_view pattern = "roygbv";
+    constexpr u32 n = pattern.size();
+    u32 find[127];
+    for (u32 i = 0; i != n; ++i) find[pattern[i]] = i;
     u32 i{}, p{};
-    for (char c : program)
+    for (char next : program)
     {
-        u32 k = f[c];
-        u32 x = (t & -u32{k <= p}) + k - p;
-        i += x;
-        p += x;
-        p -= t & -u32{p >= t};
+        u32 k = find[next];
+        i += (n & -u32{k <= p}) + k - p;
+        p = k;
     }
     return i;
-};
+}
 
-inline static constexpr auto part2 = [](std::string_view program)
+std::string part2(std::string_view program)
 {
-    constexpr std::string_view rep = "roygbv";
-    constexpr u64 t = rep.size();
+    constexpr std::string_view pattern = "roygbv";
+    constexpr u32 n = pattern.size();
 
     u32 freq[26]{};
     for (char instr : program)
@@ -36,10 +33,10 @@ inline static constexpr auto part2 = [](std::string_view program)
         freq[instr - 'a'] += 1;
     }
 
-    u32 rr[t];
-    for (u32 i = 0; i != t; ++i)
+    u32 fp[n];
+    for (u32 i = 0; i != n; ++i)
     {
-        rr[i] = freq[rep[i] - 'a'];
+        fp[i] = freq[pattern[i] - 'a'];
     }
 
     std::string out;
@@ -47,20 +44,17 @@ inline static constexpr auto part2 = [](std::string_view program)
     u32 curr = 0;
     do
     {
-        out.append(std::exchange(rr[curr], 0u), rep[curr]);
+        out.append(std::exchange(fp[curr], 0u), pattern[curr]);
 
         u32 next = curr;
-        for (u32 u = 1; u != t; ++u)
+        for (u32 u = 1; u != n; ++u)
         {
-            u32 i = (curr + u) % t;
-            if (rr[i])
-            {
-                next = i;
-            }
+            u32 i = (curr + u) % n;
+            if (fp[i]) next = i;
         }
 
         curr = next;
-    } while (rr[curr]);
+    } while (fp[curr]);
 
     return out;
-};
+}
