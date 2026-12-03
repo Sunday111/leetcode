@@ -4,6 +4,7 @@
 
 #include "bitsets/bitset_word.hpp"
 #include "dynamic_extent.hpp"
+#include "integral_aliases.hpp"
 
 template <BitsetWord Word, std::size_t extent = kDynamicExtent>
 struct BitsetView
@@ -18,3 +19,6 @@ struct BitsetView<Word, kDynamicExtent>
     Word* words;
     std::size_t capacity;
 };
+
+template <BitsetWord Word>
+BitsetView(Word*, u64 = 0) -> BitsetView<Word>;
