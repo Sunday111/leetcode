@@ -50,6 +50,12 @@ class EmbedIncludesTests(unittest.TestCase):
                     '#include "external.hpp"', '#include <third/party.hpp>', '', 'int value;',
                 ])
 
+    def test_trims_leading_blank_lines(self):
+        body = "    int first;\n\n    int second;\n"
+        files = {"solution.hpp": '#include <vector>\n#include "local.hpp"\n',
+                 "local.hpp": "#pragma once\n \t\n\n" + body}
+        self.assertEqual(self.embed(files, no_std=True), body)
+
     def test_preprocessing_is_opt_in(self):
         source = "#define VALUE 42\nint answer = VALUE;\n"
         result = self.embed({"solution.hpp": source})

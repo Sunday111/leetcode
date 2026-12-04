@@ -258,7 +258,7 @@ def embed_includes(target_file_path: Path, *, preprocess: bool = False, no_std: 
     body = "\n".join(line for line, _ in src) + ("\n" if src else "")
     if preprocess:
         body = preprocess_cpp(body)
-    return "\n".join(lines) + "\n" + body
+    return ("\n".join(lines) + "\n" + body).lstrip("\n")
 
 
 def leetcode_get_all_problems() -> dict:

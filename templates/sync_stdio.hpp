@@ -1,10 +1,10 @@
-#pragma once
+#pragma once  // IWYU pragma: always_keep
 
 #ifndef LC_LOCAL_BUILD
 
 #include <iostream>
 
-inline auto init = [] [[gnu::flatten]] ()
+inline auto init = []
 {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
