@@ -8,11 +8,14 @@ struct UpdateResult
     bool changed;
 };
 
+// Sets every bit of `word` selected by `mask` to `value`.
 template <bool value, typename Word>
 [[nodiscard, gnu::always_inline]] constexpr UpdateResult<Word> assign_bits(
     Word word,
     Word mask) noexcept
 {
-    const Word next = static_cast<Word>(value ? word | mask : word & ~mask);
-    return {next, value ? next != word : (word & mask) != 0};
+    return {
+        .word = static_cast<Word>(value ? word | mask : word & ~mask),
+        .changed = (mask & word) != (mask & -Word{value}),
+    };
 }
