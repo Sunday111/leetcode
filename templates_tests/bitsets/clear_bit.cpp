@@ -15,8 +15,13 @@ TEST(Bitsets, ClearBit)
         {
             const Word bit = static_cast<Word>(Word{1} << i);
             const Word rest = static_cast<Word>(all ^ bit);
-            if (clear_bit(all, i) != rest || clear_bit(rest, i) != rest ||
-                clear_bit(bit, i, true) != 0 || clear_bit(bit, i, false) != bit)
+            const auto cleared = clear_bit(all, i);
+            const auto repeated = clear_bit(rest, i);
+            const auto last = clear_bit(bit, i, true);
+            const auto disabled = clear_bit(bit, i, false);
+            if (cleared.word != rest || !cleared.changed ||
+                repeated.word != rest || repeated.changed || last.word != 0 ||
+                !last.changed || disabled.word != bit || disabled.changed)
             {
                 return false;
             }

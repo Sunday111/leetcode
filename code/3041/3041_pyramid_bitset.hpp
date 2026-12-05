@@ -5,8 +5,7 @@
 
 #include "3041_distinct_dp.hpp"
 #include "cast/cast.hpp"
-#include "pyramid_bitset/pbs_add_ex.hpp"
-#include "pyramid_bitset/pbs_add_if.hpp"
+#include "pyramid_bitset/pbs_add.hpp"
 #include "pyramid_bitset/pbs_get.hpp"
 #include "pyramid_bitset/pbs_initialize.hpp"
 #include "pyramid_bitset/pbs_make.hpp"
@@ -38,7 +37,7 @@ public:
         for (u32 i = 0; i != n; ++i)
         {
             u32 x = data[i];
-            pbs_add_if(repeated, x, !pbs_add_ex(seen, x));
+            pbs_add(repeated, x, !pbs_add(seen, x));
         }
 
         lc3041::DistinctDP dp;

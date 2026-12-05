@@ -51,7 +51,7 @@ inline static constexpr auto to_grid =
     u64 index = 0;
     for (char c : input)
     {
-        bsv_set_if<true>(bits, index, c == '#');
+        bsv_set<true>(bits, index, c == '#');
         index += !is_space(c);
     }
     return grid;

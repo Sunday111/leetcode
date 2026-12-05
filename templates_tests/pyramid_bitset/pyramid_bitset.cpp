@@ -8,8 +8,6 @@
 #include "cast/cast.hpp"
 #include "gtest/gtest.h"
 #include "pyramid_bitset/pbs_add.hpp"
-#include "pyramid_bitset/pbs_add_ex.hpp"
-#include "pyramid_bitset/pbs_add_if.hpp"
 #include "pyramid_bitset/pbs_get.hpp"
 #include "pyramid_bitset/pbs_initialize.hpp"
 #include "pyramid_bitset/pbs_is_empty.hpp"
@@ -20,7 +18,6 @@
 #include "pyramid_bitset/pbs_next_inclusive.hpp"
 #include "pyramid_bitset/pbs_prev.hpp"
 #include "pyramid_bitset/pbs_remove.hpp"
-#include "pyramid_bitset/pbs_remove_ex.hpp"
 #include "pyramid_bitset/pbs_required_buffer_words.hpp"
 #include "pyramid_bitset/pbs_set.hpp"
 
@@ -82,14 +79,14 @@ TYPED_TEST(PyramidBitsetTypedFuzzyTest, FreeOperations)
         Bitset::kCapacity,
         typename Bitset::WordType>()]{};
     const auto bs = pbs_make<Bitset::kCapacity>(storage);
-    pbs_add_if(bs, last, false);
+    pbs_add(bs, last, false);
     EXPECT_TRUE(pbs_is_empty(bs));
-    EXPECT_TRUE(pbs_add_ex(bs, last));
-    EXPECT_FALSE(pbs_add_ex(bs, last));
+    EXPECT_TRUE(pbs_add(bs, last));
+    EXPECT_FALSE(pbs_add(bs, last));
     EXPECT_EQ(pbs_max(bs), last);
-    EXPECT_TRUE(pbs_remove_ex(bs, last));
-    EXPECT_FALSE(pbs_remove_ex(bs, last));
-    pbs_add_if(bs, last, true);
+    EXPECT_TRUE(pbs_remove(bs, last));
+    EXPECT_FALSE(pbs_remove(bs, last));
+    pbs_add(bs, last, true);
     EXPECT_TRUE(pbs_get(bs, last));
     pbs_set(bs, last, false);
     EXPECT_TRUE(pbs_is_empty(bs));

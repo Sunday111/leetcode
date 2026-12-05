@@ -14,7 +14,6 @@
 #include "math/ceil_div.hpp"
 #include "math/linear_sieve.hpp"
 #include "pyramid_bitset/pbs_add.hpp"
-#include "pyramid_bitset/pbs_add_ex.hpp"
 #include "pyramid_bitset/pbs_initialize.hpp"
 #include "pyramid_bitset/pbs_make.hpp"
 #include "pyramid_bitset/pbs_max.hpp"
@@ -111,7 +110,7 @@ public:
             u32 next_size = 0;
             auto enqueue = [&] [[gnu::always_inline]] (u32 j) noexcept
             {
-                next_size += pbs_add_ex(*back, j & -u32{!visited(j)});
+                next_size += pbs_add(*back, j & -u32{!visited(j)});
             };
 
             while (queue_size--)

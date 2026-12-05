@@ -3,14 +3,12 @@
 
 #include "integral_aliases.hpp"
 #include "minmax/upd_max.hpp"
-#include "pyramid_bitset/pbs_add_ex.hpp"
-#include "pyramid_bitset/pbs_add_if.hpp"
+#include "pyramid_bitset/pbs_add.hpp"
 #include "pyramid_bitset/pbs_get.hpp"
 #include "pyramid_bitset/pbs_is_empty.hpp"
 #include "pyramid_bitset/pbs_make.hpp"
 #include "pyramid_bitset/pbs_min.hpp"
 #include "pyramid_bitset/pbs_remove.hpp"
-#include "pyramid_bitset/pbs_remove_ex.hpp"
 #include "pyramid_bitset/pbs_required_buffer_words.hpp"
 #include "sync_stdio.hpp"
 
@@ -33,13 +31,13 @@ public:
             if (x < tt)
             {
                 u32 i = x * 2;
-                bool prev = pbs_add_ex(bs, i);
-                pbs_add_if(bs, i + 1, !prev);
+                bool prev = pbs_add(bs, i);
+                pbs_add(bs, i + 1, !prev);
             }
             else
             {
                 u32 s = static_cast<u32>(std::sqrt(static_cast<float>(x)));
-                pbs_add_if(roots, s, s * s == x);
+                pbs_add(roots, s, s * s == x);
             }
         }
         pbs_remove(bs, 2);
@@ -61,11 +59,11 @@ public:
                 i = nx * 2;
                 if (nx < tt)
                 {
-                    f = pbs_remove_ex(bs, i) + pbs_remove_ex(bs, i + 1);
+                    f = pbs_remove(bs, i) + pbs_remove(bs, i + 1);
                 }
                 else
                 {
-                    f = pbs_remove_ex(roots, x);
+                    f = pbs_remove(roots, x);
                 }
                 x = nx;
             }

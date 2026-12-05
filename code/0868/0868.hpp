@@ -12,7 +12,7 @@ public:
     {
         const u8 i = ::ctr_zero(x) & 0xFF;
         const T lowest_bit = static_cast<T>(x & -x);
-        x = assign_bits<false>(x, lowest_bit);
+        x = assign_bits<false>(x, lowest_bit).word;
         return i;
     }
 

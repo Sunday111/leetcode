@@ -5,7 +5,6 @@
 
 #include "integral_aliases.hpp"
 #include "pyramid_bitset/pbs_add.hpp"
-#include "pyramid_bitset/pbs_add_if.hpp"
 #include "pyramid_bitset/pbs_initialize.hpp"
 #include "pyramid_bitset/pbs_make.hpp"
 #include "pyramid_bitset/pbs_next_inclusive.hpp"
@@ -113,7 +112,7 @@ public:
             cnt[i] = 1;
             const u32 finish = arrival_data[i] + load_data[i];
             const bool available = finish <= arrival_data[k];
-            pbs_add_if(is_free, i & index_mask, available);
+            pbs_add(is_free, i & index_mask, available);
             num_free += available;
             if (!available & (finish <= horizon))
             {

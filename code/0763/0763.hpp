@@ -1,7 +1,7 @@
 #include <string>
 #include <vector>
 
-#include "bitsets/bitset_view/bsv_set_if.hpp"
+#include "bitsets/bitset_view/bsv_set.hpp"
 #include "integral_aliases.hpp"
 
 class Solution
@@ -25,7 +25,7 @@ public:
         {
             u8 i = (c - 'a') & 31;
 
-            bsv_set_if<false>(remaining, i, !--freq[i]);
+            bsv_set<false>(remaining, i, !--freq[i]);
             lb |= (1u << i);
             ++n;
 

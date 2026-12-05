@@ -1,16 +1,18 @@
 #pragma once
 
+// The updated word and whether any bit changed.
+template <typename Word>
+struct UpdateResult
+{
+    Word word;
+    bool changed;
+};
+
 template <bool value, typename Word>
-[[nodiscard, gnu::always_inline]] constexpr Word assign_bits(
+[[nodiscard, gnu::always_inline]] constexpr UpdateResult<Word> assign_bits(
     Word word,
     Word mask) noexcept
 {
-    if constexpr (value)
-    {
-        return static_cast<Word>(word | mask);
-    }
-    else
-    {
-        return static_cast<Word>(word & ~mask);
-    }
+    const Word next = static_cast<Word>(value ? word | mask : word & ~mask);
+    return {next, value ? next != word : (word & mask) != 0};
 }

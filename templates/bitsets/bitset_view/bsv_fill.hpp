@@ -23,6 +23,6 @@ template <bool value, BitsetWord Word, std::size_t extent>
     {
         const Word mask = static_cast<Word>((Word{1} << tail) - 1);
         auto& word = bits.words[full_words];
-        word = assign_bits<value>(word, mask);
+        word = assign_bits<value>(word, mask).word;
     }
 }

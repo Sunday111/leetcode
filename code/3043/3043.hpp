@@ -2,12 +2,11 @@
 
 #include "integral_aliases.hpp"
 #include "minmax/upd_max.hpp"
-#include "pyramid_bitset/pbs_add_ex.hpp"
+#include "pyramid_bitset/pbs_add.hpp"
 #include "pyramid_bitset/pbs_get.hpp"
 #include "pyramid_bitset/pbs_make.hpp"
 #include "pyramid_bitset/pbs_min.hpp"
 #include "pyramid_bitset/pbs_remove.hpp"
-#include "pyramid_bitset/pbs_remove_ex.hpp"
 #include "pyramid_bitset/pbs_required_buffer_words.hpp"
 
 class Solution
@@ -35,7 +34,7 @@ public:
             u8 digits = 0;
             while (v)
             {
-                num_unique += pbs_add_ex(bs, v);
+                num_unique += pbs_add(bs, v);
                 v /= 10;
                 ++digits;
             }
@@ -49,7 +48,7 @@ public:
             u8 l = 0;
             while (v)
             {
-                num_unique -= pbs_remove_ex(bs, v);
+                num_unique -= pbs_remove(bs, v);
                 ++l;
                 v /= 10;
             }
