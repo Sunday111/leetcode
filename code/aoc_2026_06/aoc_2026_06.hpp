@@ -297,6 +297,6 @@ inline static constexpr auto part2 = [](std::string_view input) -> Mat<i32, 3, 1
 
     constexpr Mat<i32, 3> target{{{47, 29, 56}, {30, 59, 35}, {1, 1, 1}}};
     const auto a = mat_cast<i32>(source);
-    const auto transform = target * mat_adjugate(a);
-    return (transform * mat_cast<i32>(q)) / mat_det(a);
+    const auto transform = mat_mul(target, mat_adjugate(a));
+    return mat_mul(transform, mat_cast<i32>(q)) / mat_det(a);
 };

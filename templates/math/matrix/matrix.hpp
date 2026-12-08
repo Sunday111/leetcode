@@ -1,6 +1,5 @@
 #pragma once
 
-#include <compare>
 #include <concepts>
 
 #include "integral_aliases.hpp"
@@ -21,6 +20,9 @@ struct Mat<T, R, C>
     T rows[R][C];
 
     constexpr Mat() = default;
+
+    constexpr Mat(const Mat&) = default;
+    constexpr Mat& operator=(const Mat&) = default;
 
     template <typename... U>
         requires(

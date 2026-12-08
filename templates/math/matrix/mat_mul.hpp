@@ -17,7 +17,7 @@ constexpr Mat<T, R, C> operator*(
 }
 
 template <typename T, u32 R, u32 K, u32 C>
-constexpr Mat<T, R, C> operator*(
+constexpr Mat<T, R, C> mat_mul(
     const Mat<T, R, K>& a,
     const Mat<T, K, C>& b) noexcept
 {
