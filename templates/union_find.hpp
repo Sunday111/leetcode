@@ -30,7 +30,7 @@ public:
     }
 
     // Returns true if subgraphs have been merged
-    [[gnu::always_inline]] constexpr bool merge(T x, T y) noexcept
+    [[gnu::always_inline, gnu::flatten]] constexpr bool merge(T x, T y) noexcept
     {
         // Union by size
         x = find(x);
