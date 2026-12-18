@@ -26,8 +26,6 @@ struct LC_SOLUTION_NAME(_7)
 
         u32 sc = 0;
         for (u32 i = 0; i != n; ++i) sc += cost[i];
-
-        // Query at N[i] + k so each line has intercept dp[i] - N[i] * S[i].
         auto head = hull + 1, tail = head;
         u32 se = 0;
         *head = {sc, 0};
@@ -37,9 +35,6 @@ struct LC_SOLUTION_NAME(_7)
             auto first = head[0], next = head[1];
             auto p = tail[-1], q = tail[0];
             u64 intercept = first.b + x * (first.m - m) + k * first.m;
-
-            // A better front can only lower the new intercept, so we may
-            // discard an obsolete back line in the same iteration.
             bool many = head < tail;
             bool advance =
                 many & (next.b - first.b <= (x + k) * (first.m - next.m));
