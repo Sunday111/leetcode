@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "integral_aliases.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 template <typename Node, u32 max_n>
 class SegmentTree

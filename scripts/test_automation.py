@@ -161,9 +161,9 @@ class CreateSolutionTests(unittest.TestCase):
             self.assertNotIn("____", tests)
             header = (project / "0042.hpp").read_text()
             self.assertIn('#include "solution_name.hpp"', header)
-            self.assertIn("class LC_SOLUTION_NAME()", header)
+            self.assertIn("struct LC_SOLUTION_NAME()", header)
             self.assertEqual(header.count(self.entry_attributes), 1)
-            self.assertIn("class SolutionHelper {}; class LC_SOLUTION_NAME() { public: "
+            self.assertIn("class SolutionHelper {}; struct LC_SOLUTION_NAME() { "
                           + self.entry_attributes + " int next(int x) { return x + 1; }", header)
             self.assertNotIn("class Solution {", header)
             metadata = json.loads((project / "0042.json").read_text())
@@ -180,7 +180,8 @@ class CreateSolutionTests(unittest.TestCase):
                                          "codeSnippets": [{"langSlug": "cpp", "code": starter}]}}}
         method = automation.leetcode_fetch.get_method_name(details)
         header = automation.format_solution_starter(starter, method)
-        expected = starter.replace("class Solution final", "class LC_SOLUTION_NAME() final")
+        expected = starter.replace("class Solution final : public Helper {\npublic:",
+                                   "struct LC_SOLUTION_NAME() final : public Helper {")
         expected = expected.replace("    long long", "    " + self.entry_attributes + "\n    long long")
         self.assertEqual(header, '#include "solution_name.hpp"\n\n' + expected)
 

@@ -15,7 +15,7 @@
 #include "mod/mod_int_mul.hpp"
 #include "mod/mod_int_sub.hpp"
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"  // IWYU pragma: keep
+#include "runtime/sync_stdio.hpp"  // IWYU pragma: keep
 
 struct GolfBoundsHashTable
 {

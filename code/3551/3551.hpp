@@ -4,7 +4,7 @@
 
 #include "radix_sort/adaptive_sort_indices_by.hpp"
 #include "integral_aliases.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 #include "uint_for_value.hpp"
 
 class Solution

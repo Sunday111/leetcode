@@ -10,7 +10,7 @@
 #include "fenwick_tree/ft_xor.hpp"
 #include "int_if.hpp"
 #include "integral_aliases.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class Solution
 {

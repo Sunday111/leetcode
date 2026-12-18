@@ -9,7 +9,7 @@
 #include "integral_aliases.hpp"
 #include "solution_name.hpp"
 #include "swp.hpp"
-#include "sync_stdio.hpp"  // IWYU pragma: keep
+#include "runtime/sync_stdio.hpp"  // IWYU pragma: keep
 
 struct LC_SOLUTION_NAME(_4)
 {

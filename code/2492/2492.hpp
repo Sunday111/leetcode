@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "minmax/upd_min.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class Solution
 {

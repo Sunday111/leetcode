@@ -8,7 +8,7 @@
 #include "bitsets/ctl_zero.hpp"
 #include "integral_aliases.hpp"
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class LC_SOLUTION_NAME(_skylake)
 {

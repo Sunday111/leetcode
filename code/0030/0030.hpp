@@ -7,7 +7,7 @@
 #include "bump/bump_allocator.hpp"
 #include "bump/bump_hash_map.hpp"
 #include "integral_aliases.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class Solution
 {

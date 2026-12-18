@@ -2,7 +2,7 @@
 #include <vector>
 
 #include "integral_aliases.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 // Specialised for suffix distinct counts, not arbitrary range additions.
 // With at most 100 elements, all bucket and prefix sums fit in u32.

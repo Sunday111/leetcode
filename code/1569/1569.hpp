@@ -10,7 +10,7 @@
 #include "pyramid_bitset/pbs_next.hpp"
 #include "pyramid_bitset/pbs_prev.hpp"
 #include "pyramid_bitset/pbs_required_buffer_words.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 inline constexpr u32 kNullNode = 1023;
 

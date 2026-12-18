@@ -5,7 +5,7 @@
 
 #include "radix_sort/radix_sort_indices_by.hpp"
 #include "radix_sort/radix_sort_storage.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class Solution
 {

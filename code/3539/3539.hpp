@@ -5,7 +5,7 @@
 
 #include "integral_aliases.hpp"
 #include "no_sanitizers.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 template <typename To>
 [[nodiscard]] constexpr To to(auto v) noexcept

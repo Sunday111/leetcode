@@ -8,7 +8,7 @@
 #include <vector>
 
 #include "namespaces.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class Solution
 {

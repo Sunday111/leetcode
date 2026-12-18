@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 inline static std::pmr::unsynchronized_pool_resource pool;  // NOLINT
 

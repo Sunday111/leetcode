@@ -8,7 +8,7 @@
 #include <utility>
 
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class LC_SOLUTION_NAME(_avx2)
 {

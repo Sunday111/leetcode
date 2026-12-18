@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 struct LC_SOLUTION_NAME(_4)
 {

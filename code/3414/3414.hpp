@@ -8,7 +8,7 @@
 #include "integral_aliases.hpp"
 #include "radix_sort/radix_sort_indices_by.hpp"
 #include "swap_if_greater.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 struct Interval
 {

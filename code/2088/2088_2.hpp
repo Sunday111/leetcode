@@ -4,7 +4,7 @@
 #include "integral_aliases.hpp"
 #include "minmax/min2.hpp"
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class LC_SOLUTION_NAME(_2)
 {

@@ -2,7 +2,7 @@
 #include <vector>
 
 #include "integral_aliases.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 // Specialised for suffix distinct counts, not arbitrary range additions.
 // Weighted buckets store sums of selected indices; for max_n <= 100000,
 // each is at most 2,684,338,176. Prefix totals still require u64.

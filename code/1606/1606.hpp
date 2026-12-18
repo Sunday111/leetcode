@@ -10,7 +10,7 @@
 #include "pyramid_bitset/pbs_next_inclusive.hpp"
 #include "pyramid_bitset/pbs_remove.hpp"
 #include "pyramid_bitset/pbs_required_buffer_words.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class Solution
 {

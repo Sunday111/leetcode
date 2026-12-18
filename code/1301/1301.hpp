@@ -2,7 +2,7 @@
 #include <vector>
 
 #include "integral_aliases.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 inline static constexpr u32 kMOD = 1'000'000'007;
 

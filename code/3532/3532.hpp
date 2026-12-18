@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "int_if.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 using u32 = uint32_t;
 namespace stdr = std::ranges;

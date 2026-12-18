@@ -5,7 +5,7 @@
 #include "integral_aliases.hpp"
 #include "solution_name.hpp"
 #include "swap_if_greater.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 #include "union_find.hpp"
 
 struct HashMap

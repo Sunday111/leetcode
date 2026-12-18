@@ -10,7 +10,7 @@
 #include "minmax/min2.hpp"
 #include "radix_sort/adaptive_sort.hpp"
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"  // IWYU pragma: keep
+#include "runtime/sync_stdio.hpp"  // IWYU pragma: keep
 
 class LC_SOLUTION_NAME(_2)
 {

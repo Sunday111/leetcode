@@ -5,7 +5,7 @@
 #include "minmax/max2.hpp"
 #include "minmax/min2.hpp"
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"  // IWYU pragma: keep
+#include "runtime/sync_stdio.hpp"  // IWYU pragma: keep
 
 class LC_SOLUTION_NAME()
 {

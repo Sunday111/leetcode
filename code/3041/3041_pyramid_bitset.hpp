@@ -13,7 +13,7 @@
 #include "pyramid_bitset/pbs_prev.hpp"
 #include "pyramid_bitset/pbs_required_buffer_words.hpp"
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class LC_SOLUTION_NAME(_pyramid_bitset)
 {

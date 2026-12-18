@@ -9,7 +9,7 @@
 #include "3041_distinct_dp.hpp"
 #include "cast/cast.hpp"
 #include "solution_name.hpp"
-#include "sync_stdio.hpp"
+#include "runtime/sync_stdio.hpp"
 
 class LC_SOLUTION_NAME(_flat_bitset)
 {

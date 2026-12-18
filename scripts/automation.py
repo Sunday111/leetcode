@@ -71,7 +71,7 @@ def format_solution_starter(starter: str, method_name: str) -> str:
     # Mask comments and literals while keeping source offsets valid.
     code = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
                   lambda m: " " * len(m[0]), starter, flags=re.S)
-    solution = re.search(r"\b(?:class|struct)\s+(Solution)\s*(?:final\s*)?(?::[^;{}]*)?\{", code)
+    solution = re.search(r"\b(class|struct)\s+(Solution)\s*(?:final\s*)?(?::[^;{}]*)?\{", code)
     if not solution:
         return starter
 
@@ -96,8 +96,10 @@ def format_solution_starter(starter: str, method_name: str) -> str:
         if depth == 1:
             member_start = token.end()
 
-    return ('#include "solution_name.hpp"\n\n' + starter[:solution.start(1)]
-            + "LC_SOLUTION_NAME()" + starter[solution.end(1):])
+    body = re.sub(r"^\s*public\s*:", "", starter[solution.end():], count=1)
+    return ('#include "solution_name.hpp"\n\n' + starter[:solution.start()]
+            + "struct" + starter[solution.end(1):solution.start(2)]
+            + "LC_SOLUTION_NAME()" + starter[solution.end(2):solution.end()] + body)
 
 
 def create_leetcode_project(all_problems:dict, problem_number: int, override: bool, template_dir: Path):
