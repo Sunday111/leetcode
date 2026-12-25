@@ -1,4 +1,5 @@
 #include "3842.hpp"
+#include "3842_2.hpp"
 #include "solution_tests.hpp"
 #include "test_cases_helpers.hpp"
 
@@ -9,7 +10,7 @@ static const auto kCases = parse_test_cases<kMethodToTest>(R"cases(
 [100,100] []
 )cases");
 
-using t3842 = SolutionTests<Solution>;
+using t3842 = SolutionTests<Solution, Solution_2>;
 
 TEST_P(t3842, Test)
 {

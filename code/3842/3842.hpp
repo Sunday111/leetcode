@@ -6,8 +6,11 @@
 #include "pyramid_bitset/pbs_remove.hpp"
 #include "pyramid_bitset/pbs_required_buffer_words.hpp"
 #include "pyramid_bitset/pbs_set.hpp"
+#include "runtime/asan_default_options.hpp"
+#include "runtime/sync_stdio.hpp"
+#include "solution_name.hpp"
 
-class Solution
+class LC_SOLUTION_NAME()
 {
 public:
     [[nodiscard]] static constexpr auto toggleLightBulbs(
