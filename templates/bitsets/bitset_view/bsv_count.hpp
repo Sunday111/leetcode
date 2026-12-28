@@ -3,7 +3,7 @@
 #include <cstddef>
 
 #include "bitsets/bitset_view/bitset_view.hpp"  // IWYU pragma: export
-#include "bitsets/popcount.hpp"
+#include "bitsets/popcnt.hpp"
 
 template <BitsetWord Word, std::size_t extent>
 [[nodiscard, gnu::always_inline]] constexpr std::size_t bsv_count(
@@ -16,13 +16,12 @@ template <BitsetWord Word, std::size_t extent>
     std::size_t count = 0;
     for (std::size_t i = 0; i != full_words; ++i)
     {
-        count += static_cast<std::size_t>(::popcount(bits.words[i]));
+        count += ::popcnt(bits.words[i]);
     }
     if (const auto tail = bits.capacity % width; tail)
     {
         const Word mask = static_cast<Word>(max_word >> (width - tail));
-        count += static_cast<std::size_t>(
-            ::popcount(static_cast<Word>(bits.words[full_words] & mask)));
+        count += ::popcnt(static_cast<Word>(bits.words[full_words] & mask));
     }
     return count;
 }
